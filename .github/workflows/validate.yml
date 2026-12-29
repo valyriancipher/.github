@@ -1,0 +1,14 @@
+name: Validate Funding Config
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate FUNDING.yml syntax
+        run: python3 -c "import yaml; data = yaml.safe_load(open('.github/FUNDING.yml')); assert 'github' in data and 'buy_me_a_coffee' in data; print('Valid:', data)"
